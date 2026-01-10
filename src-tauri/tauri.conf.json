@@ -14,8 +14,10 @@
     "windows": [
       {
         "title": "Pluely - AI Assistant",
-        "width": 700,
+        "width": 300,
         "height": 54,
+        "x": 100,        
+        "y": 100,
         "decorations": false,
         "transparent": true,
         "alwaysOnTop": false,
@@ -23,11 +25,12 @@
         "visibleOnAllWorkspaces": true,
         "skipTaskbar": true,
         "visible": true,
-        "center": false,
+        "center": true,
         "contentProtected": true,
         "focus": false,
         "acceptFirstMouse": true,
-        "shadow": false
+        "shadow": false,
+        "zoomHotkeysEnabled": true
       }
     ],
     "security": { "csp": null }

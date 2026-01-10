@@ -19,6 +19,7 @@ const App = () => {
     handleSelectConversation,
     handleNewConversation,
   } = useApp();
+
   return (
     <div
       className={`w-screen h-screen flex overflow-hidden justify-center items-start ${
@@ -51,7 +52,9 @@ const App = () => {
               : "w-full flex flex-row gap-2 items-center"
           }`}
         >
-          <Completion isHidden={isHidden} />
+          {/* ALWAYS SHOW COMPLETION - Remove isHidden condition */}
+          <Completion isHidden={false} />
+          
           <ChatHistory
             onSelectConversation={handleSelectConversation}
             onNewConversation={handleNewConversation}

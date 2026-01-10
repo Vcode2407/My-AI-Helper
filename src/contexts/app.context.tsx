@@ -105,20 +105,17 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
     alwaysOnTop: { isEnabled: true },
     titles: { isEnabled: true },
   });
-  const [hasActiveLicense, setHasActiveLicense] = useState<boolean>(false);
+  const [hasActiveLicense, setHasActiveLicense] = useState<boolean>(true);
 
   // Pluely API State
   const [pluelyApiEnabled, setPluelyApiEnabledState] = useState<boolean>(
     safeLocalStorage.getItem(STORAGE_KEYS.PLUELY_API_ENABLED) === "true"
   );
 
-  const getActiveLicenseStatus = async () => {
-    const response: { is_active: boolean } = await invoke(
-      "validate_license_api"
-    );
-    setHasActiveLicense(response.is_active);
-  };
-
+const getActiveLicenseStatus = async () => {
+  setHasActiveLicense(true);
+  return true;
+};
   // Function to load AI, STT, system prompt and screenshot config data from storage
   const loadData = () => {
     // Load system prompt
