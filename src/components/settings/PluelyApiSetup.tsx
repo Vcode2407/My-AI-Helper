@@ -1,4 +1,6 @@
-import React, { useState, useEffect, useRef } from "react";
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+import { useState, useEffect, useRef } from "react";
+
 import {
   ChevronDown,
   CoffeeIcon,
@@ -6,6 +8,7 @@ import {
 import { invoke } from "@tauri-apps/api/core";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { useApp } from "@/contexts";
+
 import {
   Button,
   Header,
@@ -52,9 +55,6 @@ export const PluelyApiSetup = () => {
   const commandListRef = useRef<HTMLDivElement>(null);
 
   // BYPASS ALL LICENSE LOGIC - Set as permanently unlocked
-  const forceUnlocked = true;
-  const storedLicenseKey = "unlocked"; // Always show as licensed
-  const hasActiveLicense = true; // Always active
 
   // Load models on component mount
   useEffect(() => {

@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { getCurrentWindow } from "@tauri-apps/api/window";
+import { getCurrentWindow, LogicalSize, LogicalPosition } from "@tauri-apps/api/window";
 
 export const WindowController = () => {
   useEffect(() => {
@@ -7,11 +7,8 @@ export const WindowController = () => {
       try {
         const appWindow = getCurrentWindow();
         
-        // Force exact size
-        await appWindow.setSize({ width: 500, height: 54 });
-        
-        // Force position if needed
-        await appWindow.setPosition({ x: 100, y: 100 });
+        await appWindow.setSize(new LogicalSize(500, 54));
+        await appWindow.setPosition(new LogicalPosition(100, 100));
         
         console.log("Window forced to 500x54");
       } catch (error) {
@@ -22,5 +19,5 @@ export const WindowController = () => {
     setupWindow();
   }, []);
 
-  return null; // This component doesn't render anything
+  return null;
 };

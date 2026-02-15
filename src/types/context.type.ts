@@ -44,5 +44,6 @@ export type IContextType = {
   setPluelyApiEnabled: (enabled: boolean) => void;
   hasActiveLicense: boolean;
   setHasActiveLicense: Dispatch<SetStateAction<boolean>>;
-  getActiveLicenseStatus: () => Promise<void>;
+  getActiveLicenseStatus: () => Promise<boolean>;
+
 };
